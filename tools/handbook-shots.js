@@ -2,7 +2,7 @@
 // Run from tests/workdesk (for Playwright):  node ../../tools/handbook-shots.js [en|he]
 // Taskana's board, task and budget screenshots (t01–t03), the expense-attachment close-up (16b) and the
 // Library's (t10–t16) are taken here too.
-// Model Studio, HR's pages and Defense News are shot by handbook-shots-apps.js (they need an HTTP server).
+// HR's pages and Defense News are shot by handbook-shots-apps.js (they need an HTTP server).
 // So are HR's admin screenshots (h01–h02), which the Knowledge Base uses too. Shots run from files, so a QR code in them
 // points to a file; the Shift QR code window's note about that is left out.
 const { chromium } = require(require.resolve("playwright", { paths: [process.cwd()] }));

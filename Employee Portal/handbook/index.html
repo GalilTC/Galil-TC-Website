@@ -60,11 +60,11 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
   <section class="ch" id="ch-portal" data-part="Employee Portal" data-title="The Employee Portal">
     <p class="part">Part A · The Employee Portal</p>
     <div class="ch-head"><span class="ch-num">01</span><h2>The Employee Portal</h2></div>
-    <p class="lede">One address, one sign-in, seven products. The Employee Portal is where every GALIL employee starts the day: the home page offers WorkDesk, Taskana, this Handbook, the Knowledge Base, Model Studio, HR and Defense News, each as its own tile, and opens the ones your access includes.</p>
+    <p class="lede">One address, one sign-in, six products. The Employee Portal is where every GALIL employee starts the day: the home page offers WorkDesk, Taskana, this Handbook, the Knowledge Base, HR and Defense News, each as its own tile, and opens the ones your access includes.</p>
     <div class="films" data-films="portal-home-desktop portal-home-phone"></div>
 
     <figure>
-      <img src="img/p01-portal-home.png" alt="The Employee Portal home page: a greeting, this week's birthdays, and tiles for WorkDesk, Taskana, the Handbook, the Knowledge Base, Model Studio, HR and Defense News, the last two tiles wide with the latest headlines.">
+      <img src="img/p01-portal-home.png" alt="The Employee Portal home page: a greeting, this week's birthdays, and tiles for WorkDesk, Taskana, the Handbook, the Knowledge Base, HR and Defense News, the last two tiles wide with the latest headlines.">
       <figcaption><span class="fno">Fig 1.1</span><span>The home page after signing in. Each tile shows a live figure — your hours this week, your open tasks — and opens its product. A tile you have no access to says so instead of opening.</span></figcaption>
     </figure>
 
@@ -74,7 +74,6 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
       <div class="tile"><b>Taskana</b>Tasks, boards and reviews for every client project. People, clients, projects and work orders come straight from WorkDesk, with budget and hours-bank indicators. <a href="#taskana">Part C</a>.</div>
       <div class="tile"><b>Handbook</b>This guide: every function of the portal, WorkDesk and Taskana, and which roles may use it. It opens on a search box and a card for every chapter; a chapter opens on its own page with <strong>All topics</strong>, <strong>Previous</strong> and <strong>Next</strong>.</div>
       <div class="tile"><b>Knowledge Base</b>Onboarding, company rules and policies, security and training how-to's, laid out the same way: search, topic cards, one article at a time. Opens from its own tile and from <a href="../kb/index.html">kb/</a>.</div>
-      <div class="tile"><b>Model Studio</b>CAD and 3D models: explore and set up the model, write assembly and disassembly procedures, animate them and record video, build illustrated parts catalogues, and publish interactive manuals. On a computer only. <a href="#ch-studio">Part D</a>.</div>
       <div class="tile"><b>HR</b>Company news, events with RSVPs, surveys, performance reviews, the people directory with birthdays and work anniversaries, and recognition. <a href="#ch-hr">Part E</a>.</div>
       <div class="tile"><b>Defense News</b>Headlines about IAI, Elbit Systems, Rafael and the wider Israeli defense industry, in English and Hebrew, with the latest on the home page tile. <a href="#ch-news">Part F</a>.</div>
     </div>
@@ -91,7 +90,6 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
         <tr><td><strong>Tasks, comments, sub-tasks, checklists, saved views</strong></td><td>Taskana</td><td>WorkDesk (the Time Log's <em>Taskana task</em> list and the Week Planner's suggestions)</td></tr>
         <tr><td><strong>Articles</strong></td><td>Knowledge Base</td><td>—</td></tr>
         <tr><td><strong>News posts, events, surveys, reviews, kudos</strong></td><td>HR (its own data file)</td><td>People, managers and birthdays come from WorkDesk</td></tr>
-        <tr><td><strong>Model Studio projects</strong></td><td>This browser, and project files you save</td><td>—</td></tr>
         <tr><td><strong>Headlines</strong></td><td>Defense News (built on publishing)</td><td>The portal home page</td></tr>
       </tbody>
     </table></div>
@@ -200,21 +198,21 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
 
   <section class="ch" id="ch-access" data-part="Employee Portal" data-title="Portal access" data-caps="openWorkdesk">
     <div class="ch-head"><span class="ch-num">03</span><h2>Portal access</h2></div>
-    <p class="lede">Each person has their own access across the portal: whether they may open WorkDesk, which role they have in Taskana, whether they may read the Handbook and the Knowledge Base, whether they may open Model Studio, and their role in HR. It starts from their WorkDesk role and can be changed person by person. Defense News is open to everyone signed in.</p>
+    <p class="lede">Each person has their own access across the portal: whether they may open WorkDesk, which role they have in Taskana, whether they may read the Handbook and the Knowledge Base, and their role in HR. It starts from their WorkDesk role and can be changed person by person. Defense News is open to everyone signed in.</p>
     <div class="films" data-films="workdesk-management-people-desktop"></div>
     <div class="locked-note"></div>
 
     <h3>The defaults</h3>
     <p>Until someone changes it, a person's access follows their WorkDesk role:</p>
     <div class="tw"><table>
-      <thead><tr><th style="width:150px">WorkDesk role</th><th>WorkDesk</th><th>Taskana role</th><th>Handbook</th><th>Knowledge Base</th><th>Model Studio</th><th>HR role</th></tr></thead>
+      <thead><tr><th style="width:150px">WorkDesk role</th><th>WorkDesk</th><th>Taskana role</th><th>Handbook</th><th>Knowledge Base</th><th>HR role</th></tr></thead>
       <tbody>
-        <tr><td><code>CEO</code> <code>OPS</code></td><td>Yes</td><td><strong>Admin</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Admin</strong></td></tr>
-        <tr><td><code>PM</code> <code>TL</code></td><td>Yes</td><td><strong>Manager</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Member</strong></td></tr>
-        <tr><td><code>SEN</code> <code>EMP</code></td><td>Yes</td><td><strong>Member</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Member</strong></td></tr>
-        <tr><td><code>FIN</code></td><td>Yes</td><td><strong>Viewer</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td><strong>Member</strong></td></tr>
-        <tr><td><code>EXT</code></td><td>Yes</td><td><strong>External</strong></td><td>Yes</td><td>No</td><td>Yes</td><td>None</td></tr>
-        <tr><td><code>VIEW</code></td><td>Yes</td><td><strong>Viewer</strong></td><td>Yes</td><td>No</td><td>No</td><td><strong>Member</strong></td></tr>
+        <tr><td><code>CEO</code> <code>OPS</code></td><td>Yes</td><td><strong>Admin</strong></td><td>Yes</td><td>Yes</td><td><strong>Admin</strong></td></tr>
+        <tr><td><code>PM</code> <code>TL</code></td><td>Yes</td><td><strong>Manager</strong></td><td>Yes</td><td>Yes</td><td><strong>Member</strong></td></tr>
+        <tr><td><code>SEN</code> <code>EMP</code></td><td>Yes</td><td><strong>Member</strong></td><td>Yes</td><td>Yes</td><td><strong>Member</strong></td></tr>
+        <tr><td><code>FIN</code></td><td>Yes</td><td><strong>Viewer</strong></td><td>Yes</td><td>Yes</td><td><strong>Member</strong></td></tr>
+        <tr><td><code>EXT</code></td><td>Yes</td><td><strong>External</strong></td><td>Yes</td><td>No</td><td>None</td></tr>
+        <tr><td><code>VIEW</code></td><td>Yes</td><td><strong>Viewer</strong></td><td>Yes</td><td>No</td><td><strong>Member</strong></td></tr>
       </tbody>
     </table></div>
     <p>What a person can do <em>inside</em> WorkDesk is still their WorkDesk role (<a href="#ch-roles">Roles and permissions</a>); what they can do inside Taskana is their Taskana role (<a href="#ch-tk-roles">Taskana roles, insights and data</a>). The full set of portal and Taskana defaults, by role:</p>
@@ -225,18 +223,18 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
     <ol class="steps">
       <li>Open <strong>WorkDesk → Management → People</strong>. The <strong>Portal access</strong> column shows each person's access as chips.</li>
       <li>Click <strong><i class="ui-ic" data-ic="edit"></i></strong> beside the chips.</li>
-      <li>Tick or clear <strong>WorkDesk</strong>, <strong>Handbook</strong>, <strong>Knowledge Base</strong> and <strong>Model Studio</strong>, and choose the <strong>Taskana role</strong> and the <strong>HR role</strong> (<em>Admin</em>, <em>Member</em>) — or <em>No access</em>.</li>
+      <li>Tick or clear <strong>WorkDesk</strong>, <strong>Handbook</strong>, and <strong>Knowledge Base</strong>, and choose the <strong>Taskana role</strong> and the <strong>HR role</strong> (<em>Admin</em>, <em>Member</em>) — or <em>No access</em>.</li>
       <li><strong>Save</strong>. <strong>Use the role defaults</strong> returns the person to the table above.</li>
     </ol>
     <figure class="fig-narrow">
-      <img src="img/p04-access.png" alt="The Portal access dialog: WorkDesk, the Taskana role, the Handbook, the Knowledge Base, Model Studio and the HR role.">
+      <img src="img/p04-access.png" alt="The Portal access dialog: WorkDesk, the Taskana role, the Handbook, the Knowledge Base and the HR role.">
       <figcaption><span class="fno">Fig 3.1</span><span>Portal access for one person. The change applies the next time they open the home page, and is written to the audit log.</span></figcaption>
     </figure>
     <div class="note">
       <span class="tag">Changing a role changes the defaults</span>
       <p>A person whose access was never changed follows their role: promoting an Employee to Team Lead makes them a Taskana Manager too. A person whose access was changed by hand keeps it until <strong>Use the role defaults</strong> is chosen.</p>
     </div>
-    <p>Deactivating a person in WorkDesk closes the whole portal to them — Taskana, the Handbook, the Knowledge Base, Model Studio, HR and Defense News included.</p>
+    <p>Deactivating a person in WorkDesk closes the whole portal to them — Taskana, the Handbook, the Knowledge Base, HR and Defense News included.</p>
   </section>
 
   <!-- ============ 1 ============ -->
@@ -1808,137 +1806,7 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
     </ol>
   </section>
 
-  <!-- ============ 18 ============ -->
-  <!-- ============ Model Studio ============ -->
-  <section class="ch" id="ch-studio" data-part="Model Studio" data-title="What Model Studio is" data-caps="openStudio">
-    <p class="part">Part D · Model Studio</p>
-    <div class="ch-head"><span class="ch-num">26</span><h2>What Model Studio is</h2></div>
-    <p class="lede">Technical documentation from CAD and 3D models, in the browser: explore a model and set it up, write assembly, disassembly and maintenance procedures, animate them and record them as video, build an illustrated parts catalogue, and publish everything as an interactive manual. Nothing is uploaded — files are read on your computer.</p>
-    <div class="locked-note"></div>
-    <div class="perm" data-perm="openStudio"></div>
-
-    <figure>
-      <img src="img/s01-studio.png" alt="Model Studio with the sample shaft support open: the toolbar across the top, the parts tree on the left, the 3D view in the middle, the storyboard with Procedures, Illustrated parts catalogue and Views under it, and the Selected part, Display, Section cut and Image panels on the right.">
-      <figcaption><span class="fno">Fig 26.1</span><span>Model Studio with the sample model. The parts tree (left), the view, the storyboard under it, and the panels on the right; the status bar sums up the model.</span></figcaption>
-    </figure>
-
-    <h3>Opening it</h3>
-    <ul>
-      <li>From its tile on the portal home page, or at <code>studio/</code> beside the portal. It asks for the portal sign-in, and for Model Studio in your <a href="#ch-access">portal access</a> (every role but Viewer by default).</li>
-      <li>It is for computers: phones and tablets get no tile, and the page asks for a computer.</li>
-      <li><strong>Open</strong> (<code>Ctrl</code>+<code>O</code>) a model, or drop files on the window. <strong>Sample</strong> opens a small assembly to try things on.</li>
-    </ul>
-
-    <h3>What it opens</h3>
-    <div class="tw"><table>
-      <thead><tr><th style="width:230px">Kind</th><th>Formats</th></tr></thead>
-      <tbody>
-        <tr><td><strong>CAD</strong> — exact geometry</td><td>STEP (<code>.step</code>, <code>.stp</code>), IGES (<code>.iges</code>, <code>.igs</code>), BREP</td></tr>
-        <tr><td><strong>3D meshes</strong></td><td>glTF / GLB, OBJ (with its <code>.mtl</code> and textures), STL, 3MF, PLY, FBX, Collada (<code>.dae</code>), VRML (<code>.wrl</code>), 3DS, AMF</td></tr>
-      </tbody>
-    </table></div>
-    <p>Several files can be opened together — an OBJ with its MTL and textures, a glTF with its <code>.bin</code>. Native SolidWorks, Inventor, Creo, CATIA, NX, Parasolid, Composer and Cortona3D files are closed formats no browser reads: save them as <strong>STEP AP214 or AP242</strong> first (SolidWorks: <em>File → Save As → STEP</em>); names, colours and the assembly structure come across. Model Studio says so if you open one.</p>
-
-    <h3>Parts and the parts list</h3>
-    <ul>
-      <li><strong>Parts</strong> shows the assembly tree with each part's colour, an <i class="ui-ic" data-ic="eye"></i> to show or hide it, a search box, and <strong>Show all</strong>, <strong>Hide</strong>, <strong>Isolate</strong> and <strong>Expand</strong>.</li>
-      <li><strong>Parts list</strong> gives item numbers and quantities; <strong>Download (CSV)</strong> saves it.</li>
-      <li><strong>Part data</strong> — part number, description, unit and notes — is typed in the <strong>Selected part</strong> panel, or read from a CSV with the columns <em>Name, Part number, Description, Unit, Notes</em> (English or Hebrew headings).</li>
-    </ul>
-
-    <h3>Selecting, moving and the camera</h3>
-    <ul>
-      <li>Click a part in the view or the tree; <code>Ctrl</code>+click adds more, <code>Alt</code>+click takes the assembly it belongs to. The <strong>Selected part</strong> panel shows its size, triangles and item number, and changes its <strong>colour</strong> and <strong>opacity</strong>.</li>
-      <li><strong>Move</strong> (<code>T</code>) and <strong>Rotate</strong> (<code>R</code>) give handles on the selection; <strong>Move exactly</strong> moves it by X/Y/Z in model units or turns it by a number of degrees. <strong>Reset</strong> puts a part, or everything, back.</li>
-      <li><strong>Explode</strong> pulls the assembly apart with a slider; <strong>Motion lines</strong> draw dashed trails from where parts belong.</li>
-      <li>The camera: drag to turn, right-drag to pan, the wheel zooms to the pointer; <strong>Front · Back · Left · Right · Top · Bottom · Iso</strong> (keys <code>1</code>–<code>7</code>), roll by 90°, <strong>Perspective</strong> or <strong>Orthographic</strong>, <strong>Fit</strong> (<code>F</code>) everything or the selection (<code>Shift</code>+<code>F</code>).</li>
-    </ul>
-
-    <h3>Styles, section, measuring and callouts</h3>
-    <ul>
-      <li><strong>Style</strong>: shaded, shaded with edges, technical illustration, line drawing (hidden lines removed), X-ray, wireframe.</li>
-      <li><strong>Section cut</strong> along X, Y or Z, with a position slider.</li>
-      <li><strong>Measure</strong> (<code>M</code>): two clicks give the distance, snapping to a nearby corner; the figure follows parts as they move. Right-click a measurement to delete it.</li>
-      <li><strong>Callouts</strong>: numbered balloons pointing at parts — drag to place, double-click to edit, right-click to delete.</li>
-      <li><strong>Display</strong>: background, light, edge angle, floor shadow, axes, and <strong>Z is up</strong> for models from CATIA, NX and most STL files.</li>
-      <li>Every change can be undone and redone — <code>Ctrl</code>+<code>Z</code>, <code>Ctrl</code>+<code>Y</code>.</li>
-    </ul>
-
-    <h3>Views and images</h3>
-    <p>A <strong>view</strong> keeps the camera, the parts shown, their positions and colours, the explode, the style, the section, the background and the callouts. Views are kept in the browser for each model file, can be downloaded as JSON and loaded again, and <strong>Images of all views</strong> exports every one in a ZIP. <strong>Save image</strong> (<code>Ctrl</code>+<code>Shift</code>+<code>S</code>) writes a PNG or JPEG at the screen size, HD, 4K, A4 at 300 dpi or any size, with smoothing and an optional transparent background; a frame on the screen shows exactly what the image will hold.</p>
-
-    <h3>Keyboard shortcuts</h3>
-    <div class="tw"><table>
-      <thead><tr><th style="width:230px">Keys</th><th>Does</th></tr></thead>
-      <tbody>
-        <tr><td><code>Ctrl</code>+<code>O</code></td><td>Open a model</td></tr>
-        <tr><td><code>Ctrl</code>+<code>Z</code> · <code>Ctrl</code>+<code>Y</code></td><td>Undo · redo</td></tr>
-        <tr><td><code>Ctrl</code>+<code>Shift</code>+<code>S</code></td><td>Save an image</td></tr>
-        <tr><td><code>F</code> · <code>Shift</code>+<code>F</code></td><td>Fit everything · fit the selection</td></tr>
-        <tr><td><code>1</code>–<code>7</code></td><td>Front, back, left, right, top, bottom, isometric</td></tr>
-        <tr><td><code>H</code> · <code>Shift</code>+<code>H</code> · <code>I</code></td><td>Hide the selection · show all · isolate</td></tr>
-        <tr><td><code>T</code> · <code>R</code></td><td>Move · rotate the selected part</td></tr>
-        <tr><td><code>M</code></td><td>Measure between two points</td></tr>
-        <tr><td><code>Ctrl</code>+<code>A</code></td><td>Select every visible part</td></tr>
-        <tr><td><code>Space</code></td><td>Play or stop the procedure</td></tr>
-        <tr><td><code>Esc</code></td><td>Clear the selection, stop playing or measuring</td></tr>
-        <tr><td><code>?</code></td><td>The list of shortcuts</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-
-  <section class="ch" id="ch-studio-docs" data-title="Procedures, catalogues and manuals" data-caps="openStudio">
-    <div class="ch-head"><span class="ch-num">27</span><h2>Procedures, catalogues and manuals</h2></div>
-    <p class="lede">The storyboard under the view turns a model into documentation: procedures that animate step by step, an illustrated parts catalogue, saved views — and a single-file interactive manual that holds them all.</p>
-    <div class="locked-note"></div>
-
-    <h3>Procedures</h3>
-    <p>A procedure is a list of steps. Each step is a picture of the model — camera, the parts shown, where they are, colours, explode, style, section and callouts — with a title, instructions, a note, caution or warning, the tools and materials, and how long its motion and pause last.</p>
-    <ol class="steps">
-      <li>Set the model up for the step, then click <strong>+ Add step from the screen</strong>. <strong>Update from the screen</strong> replaces a step's picture.</li>
-      <li>Write the step's <strong>title</strong>, <strong>instructions</strong> and any <strong>notice</strong>.</li>
-      <li><strong>Play</strong> (<code>Space</code>) animates from step to step: parts slide and turn, hidden parts fade, the camera flies, and the step text shows as a caption.</li>
-    </ol>
-    <ul>
-      <li><strong>Make disassembly steps</strong> writes a first draft: one step per part (all copies together), outermost first, each sliding out along its explode direction as it fades; the largest part stays.</li>
-      <li><strong>Reverse into a new procedure</strong> turns a disassembly into the assembly, or the other way: the steps in reverse order, <em>Remove</em> becoming <em>Install</em>.</li>
-      <li><strong>Record video</strong> plays the procedure into an MP4 (or WebM) at the image size, with the step text as captions when <strong>Step text in the video</strong> is ticked.</li>
-    </ul>
-    <figure>
-      <img src="img/s02-studio-procedure.png" alt="Model Studio's Procedures tab: a disassembly procedure of seven steps as cards, step 3 Remove the Bolt M8 selected, and its title, instructions and notice on the right; in the view, the bolts are hidden.">
-      <figcaption><span class="fno">Fig 27.1</span><span>A disassembly procedure drafted with <b>Make disassembly steps</b>: step 3 removes the four bolts.</span></figcaption>
-    </figure>
-
-    <h3>Illustrated parts catalogue</h3>
-    <p>A figure is a picture with numbered callouts and the list of the parts it shows.</p>
-    <ul>
-      <li><strong>Balloon the visible parts</strong> puts a callout on every visible item, laid out around the model so leaders don't cross.</li>
-      <li><strong>Add figure</strong> keeps the screen as a figure; <strong>Update from the screen</strong> replaces it.</li>
-      <li><strong>Make figures for each assembly</strong> makes a ballooned figure for the whole model and for each sub-assembly.</li>
-    </ul>
-    <figure>
-      <img src="img/s03-studio-ipc.png" alt="The Illustrated parts catalogue tab: the model with seven numbered callouts, and figure 1 Shaft support assembly with its seven items.">
-      <figcaption><span class="fno">Fig 27.2</span><span>An IPC figure: every visible part ballooned, and the figure's items listed beside it.</span></figcaption>
-    </figure>
-
-    <h3>Views and the project</h3>
-    <p><strong>Views</strong> are saved set-ups to come back to, export as images, or turn into a step or a figure. The project — procedures, figures, views and part data — is kept in the browser for each model file; <strong>Project → Save project file</strong> writes it to a file to share or keep with the model, and <strong>Open project file</strong> brings it back.</p>
-
-    <h3>Publishing the interactive manual (IETM)</h3>
-    <p><strong>Publish</strong> makes one HTML file that opens in any browser, offline and straight from the disk. Give it a title, document number, revision and publisher, and choose what goes in:</p>
-    <ul>
-      <li>every procedure and its steps, each animated from the one before, with <em>Play from here</em>;</li>
-      <li>every IPC figure with its callouts and parts table (item, part number, description, quantity, unit);</li>
-      <li>the interactive 3D model — click a part to see its item, description and part number;</li>
-      <li>a print layout — cover, contents, every step with its picture and text, the figures and the parts list — so <em>Print or save as PDF</em> gives the paper manual.</li>
-    </ul>
-    <figure class="fig-narrow">
-      <img src="img/s04-studio-publish.png" alt="The Publish an interactive manual window: title, document number, revision and publisher, and checkboxes for Procedures, Illustrated parts catalogue and Interactive 3D model.">
-      <figcaption><span class="fno">Fig 27.3</span><span>Publishing the manual. Textures of mesh models are not carried into it; colours are.</span></figcaption>
-    </figure>
-  </section>
-
-  <!-- ============ HR ============ -->
+<!-- ============ HR ============ -->
   <section class="ch" id="ch-hr" data-part="HR" data-title="HR" data-caps="openHr,hrAdmin">
     <p class="part">Part E · HR</p>
     <div class="ch-head"><span class="ch-num">28</span><h2>HR</h2></div>
@@ -2155,9 +2023,9 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
 
 <footer class="foot">
   <h3>Keeping this handbook current</h3>
-  <p>This handbook describes the <strong>GALIL Employee Portal</strong>: the portal home page and sign-in, WorkDesk, Taskana, Model Studio, HR and Defense News. The permission matrices are generated from two tables in <code>handbook.js</code>, so a permission change there is a one-line edit that updates the matrices, the chips and the role filter together — in both languages.</p>
+  <p>This handbook describes the <strong>GALIL Employee Portal</strong>: the portal home page and sign-in, WorkDesk, Taskana, HR and Defense News. The permission matrices are generated from two tables in <code>handbook.js</code>, so a permission change there is a one-line edit that updates the matrices, the chips and the role filter together — in both languages.</p>
   <p>Questions this handbook doesn't answer: <a href="mailto:info@galiltc.co.il">info@galiltc.co.il</a>.</p>
-  <p class="stampline"><span>Application <b>GALIL Employee Portal</b></span> · <span>Covers <b>Portal · WorkDesk · Taskana · Model Studio · HR · Defense News</b></span> · <span>Handbook revised <b>30/10/2026</b></span> · <span>Language <b>English · עברית</b></span></p>
+  <p class="stampline"><span>Application <b>GALIL Employee Portal</b></span> · <span>Covers <b>Portal · WorkDesk · Taskana · HR · Defense News</b></span> · <span>Handbook revised <b>30/10/2026</b></span> · <span>Language <b>English · עברית</b></span></p>
 </footer>
 
 <script src="../config.js"></script>

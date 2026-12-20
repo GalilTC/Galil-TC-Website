@@ -3,7 +3,7 @@
 
    The portal is one application: the Employee Portal home (index.html,
    which also runs WorkDesk), Taskana, the Handbook, the Knowledge Base,
-   Model Studio, HR and Defense News.
+   HR and Defense News.
    People sign in once, on the portal home. This file lets the other pages
    read that sign-in, the person's access to each app, the interface
    language (English / Hebrew) and the light / dark theme.
@@ -103,23 +103,22 @@ var GalilPortal = (function () {
   var DEFAULT_HR = { CEO: "Admin", OPS: "Admin", EXT: "none" };
   var DEFAULT_TASKANA = { CEO: "Admin", OPS: "Admin", PM: "Manager", TL: "Manager", SEN: "Member", EMP: "Member", EXT: "External", FIN: "Viewer", VIEW: "Viewer" };
   function defaultAccess(role) {
-    return { workdesk: true, taskana: DEFAULT_TASKANA[role] || "Viewer", handbook: true, kb: role !== "EXT" && role !== "VIEW", studio: role !== "VIEW", hr: DEFAULT_HR[role] || "Member" };
+    return { workdesk: true, taskana: DEFAULT_TASKANA[role] || "Viewer", handbook: true, kb: role !== "EXT" && role !== "VIEW", hr: DEFAULT_HR[role] || "Member" };
   }
-  /* { workdesk: bool, taskana: "Admin"…"Viewer" | "none", handbook: bool, kb: bool, studio: bool (Model Studio), hr: "Admin" | "Member" | "none",
+  /* { workdesk: bool, taskana: "Admin"…"Viewer" | "none", handbook: bool, kb: bool, hr: "Admin" | "Member" | "none",
        news: bool (Defense News — everyone who is signed in and active) } */
   function access(u) {
-    if (!u) return { workdesk: false, taskana: "none", handbook: false, kb: false, studio: false, hr: "none", news: false };
+    if (!u) return { workdesk: false, taskana: "none", handbook: false, kb: false, hr: "none", news: false };
     var d = defaultAccess(u.role), a = u.access || {};
     var out = {
       workdesk: a.workdesk == null ? d.workdesk : !!a.workdesk,
       taskana: a.taskana == null ? d.taskana : (TASKANA_ROLES.indexOf(a.taskana) >= 0 ? a.taskana : "none"),
       handbook: a.handbook == null ? d.handbook : !!a.handbook,
       kb: a.kb == null ? d.kb : !!a.kb,
-      studio: a.studio == null ? d.studio : !!a.studio,
       hr: a.hr == null ? d.hr : (HR_ROLES.indexOf(a.hr) >= 0 ? a.hr : "none"),
       news: true
     };
-    if (!u.isActive || u.pendingActivation) { out.workdesk = false; out.taskana = "none"; out.kb = false; out.handbook = false; out.studio = false; out.hr = "none"; out.news = false; }
+    if (!u.isActive || u.pendingActivation) { out.workdesk = false; out.taskana = "none"; out.kb = false; out.handbook = false; out.hr = "none"; out.news = false; }
     return out;
   }
 
@@ -133,7 +132,7 @@ var GalilPortal = (function () {
   /* ---------- phones and tablets ---------- */
   /* True on a phone or tablet (not on a computer with a narrow window): the
      browser says it is mobile, or it is an iPad (which reports itself as a
-     Mac), or it has only a touch screen, and a small one. Model Studio is not
+     Mac), or it has only a touch screen, and a small one. Some apps are not
      offered there. */
   function isMobileDevice() {
     try {
@@ -158,10 +157,10 @@ var GalilPortal = (function () {
     var u = sessionUser(), a = access(u), ok = !!u && (app === "taskana" || app === "hr" ? a[app] !== "none" : !!a[app]);
     var mobile = ok && opts.desktopOnly && isMobileDevice();
     if (ok && !mobile) return u;
-    var en = { workdesk: "WorkDesk", taskana: "Taskana", handbook: "the Handbook", kb: "the Knowledge Base", studio: "Model Studio", hr: "HR", news: "Defense News" }[app];
-    var he = { workdesk: "ל-WorkDesk", taskana: "ל-Taskana", handbook: "למדריך למשתמש", kb: "למאגר הידע", studio: "לסטודיו המודלים", hr: "למשאבי אנוש", news: "לחדשות הביטחוניות" }[app];
-    var heIn = { workdesk: "ב-WorkDesk", taskana: "ב-Taskana", handbook: "במדריך למשתמש", kb: "במאגר הידע", studio: "בסטודיו המודלים", hr: "במשאבי אנוש", news: "בחדשות הביטחוניות" }[app];
-    var title = mobile ? t(en + " is for computers", en === "Model Studio" ? "סטודיו המודלים מיועד למחשבים" : "מיועד למחשבים")
+    var en = { workdesk: "WorkDesk", taskana: "Taskana", handbook: "the Handbook", kb: "the Knowledge Base", hr: "HR", news: "Defense News" }[app];
+    var he = { workdesk: "ל-WorkDesk", taskana: "ל-Taskana", handbook: "למדריך למשתמש", kb: "למאגר הידע", hr: "למשאבי אנוש", news: "לחדשות הביטחוניות" }[app];
+    var heIn = { workdesk: "ב-WorkDesk", taskana: "ב-Taskana", handbook: "במדריך למשתמש", kb: "במאגר הידע", hr: "במשאבי אנוש", news: "בחדשות הביטחוניות" }[app];
+    var title = mobile ? t(en + " is for computers", "מיועד למחשבים")
       : !u ? t("Sign in to the Employee Portal first", "יש להתחבר קודם לפורטל העובדים")
       : t("No access to " + en, "אין לך גישה " + he);
     var msg = mobile ? t(en + " is not available on phones and tablets. Open it from the Employee Portal on a computer.",
