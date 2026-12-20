@@ -255,13 +255,13 @@ function PortalHome(p) {
       open: go("kb/index.html")
     },
     {
-      k: "hr", name: "HR", on: acc.hr !== "none", color: "#BE185D", bg: "rgba(190,24,93,.11)",
+      k: "hr", name: "Human Resources", on: acc.hr !== "none", color: "#BE185D", bg: "rgba(190,24,93,.11)",
       desc: "Company news, events and RSVPs, surveys, performance reviews, the people directory and recognition — everything people-related in one place.",
       stats: acc.hr === "none" ? [] : [h(Chip, { key: "r", k: "pink" }, tr(acc.hr === "Admin" ? "HR admin" : "Member")), h(Chip, { key: "c", k: "mut" }, "News · Events · Surveys · Reviews")],
       open: go("hr/index.html")
     },
     {
-      k: "news", name: "Defense News", on: acc.news, wide: true, color: "#556B2F", bg: "rgba(85,107,47,.13)", href: "news/index.html",
+      k: "news", name: "News", on: acc.news, wide: true, color: "#556B2F", bg: "rgba(85,107,47,.13)", href: "news/index.html",
       desc: "Latest on IAI, Elbit Systems, Rafael, Aeronautics, Controp and Israel's defense industry",
       open: go("news/index.html")
     }
@@ -328,7 +328,7 @@ function PortalHome(p) {
         h("a", { href: "install/index.html" }, h(AppGlyph, { kind: "install", style: { width: 16, height: 16 } }), "Install on your phone")),
 
       h("div", { className: "hubfoot" },
-        h("span", null, "GALIL Employee Portal · WorkDesk · Taskana · Handbook · Knowledge Base · HR · Defense News"),
+        h("span", null, "GALIL Employee Portal · WorkDesk · Taskana · Handbook · Knowledge Base · Human Resources · News"),
         h("span", null, WDCloud.remote ? (WDCloud.storage === "github" ? "Data: GitHub" : "Data: OneDrive") : "Data: this browser (demo)"))));
 }
 
@@ -340,7 +340,7 @@ function AccessChips(p) {
     a.taskana !== "none" ? h(Chip, { k: "blue", title: "Taskana" }, "Taskana · ", tr(a.taskana)) : null,
     a.handbook ? h(Chip, { k: "mut", title: "Handbook" }, "Handbook") : null,
     a.kb ? h(Chip, { k: "teal", title: "Knowledge Base" }, "KB") : null,
-    a.hr !== "none" ? h(Chip, { k: "pink", title: "HR" }, "HR", a.hr === "Admin" ? " · " : null, a.hr === "Admin" ? tr("Admin") : null) : null,
+    a.hr !== "none" ? h(Chip, { k: "pink", title: "Human Resources" }, "HR", a.hr === "Admin" ? " · " : null, a.hr === "Admin" ? tr("Admin") : null) : null,
     !a.workdesk && a.taskana === "none" && !a.handbook && !a.kb && a.hr === "none" ? h("span", { className: "cap" }, "No access") : null);
 }
 function AccessModal(p) {
@@ -385,7 +385,7 @@ function AccessModal(p) {
       check("handbook", "Handbook", "The user guide to the portal, WorkDesk and Taskana."),
       check("kb", "Knowledge Base", "Onboarding, company rules and training material."),
       h("div", { className: "panel pad col", style: { gap: 6 } },
-        h("b", null, "HR"),
+        h("b", null, "Human Resources"),
         h("span", { className: "cap" }, "Company news, events, surveys, performance reviews, the directory and recognition."),
         h(Sel, {
           label: "HR role", id: "acc-hr", value: f.hr,

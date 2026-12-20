@@ -153,11 +153,11 @@ var GalilPortal = (function () {
      opts.desktopOnly: also refused on phones and tablets. */
   function gate(app, opts) {
     opts = opts || {};
-    applyLang(); setTheme(theme());
+    applyLang(); try { document.documentElement.setAttribute("data-theme", theme()); } catch (e) {}
     var u = sessionUser(), a = access(u), ok = !!u && (app === "taskana" || app === "hr" ? a[app] !== "none" : !!a[app]);
     var mobile = ok && opts.desktopOnly && isMobileDevice();
     if (ok && !mobile) return u;
-    var en = { workdesk: "WorkDesk", taskana: "Taskana", handbook: "the Handbook", kb: "the Knowledge Base", hr: "HR", news: "Defense News" }[app];
+    var en = { workdesk: "WorkDesk", taskana: "Taskana", handbook: "the Handbook", kb: "the Knowledge Base", hr: "Human Resources", news: "News" }[app];
     var he = { workdesk: "ל-WorkDesk", taskana: "ל-Taskana", handbook: "למדריך למשתמש", kb: "למאגר הידע", hr: "למשאבי אנוש", news: "לחדשות הביטחוניות" }[app];
     var heIn = { workdesk: "ב-WorkDesk", taskana: "ב-Taskana", handbook: "במדריך למשתמש", kb: "במאגר הידע", hr: "במשאבי אנוש", news: "בחדשות הביטחוניות" }[app];
     var title = mobile ? t(en + " is for computers", "מיועד למחשבים")

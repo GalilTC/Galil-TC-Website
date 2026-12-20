@@ -257,7 +257,7 @@ test.describe("Employee Portal", () => {
     });
     await page.goto(origin + "/index.html");
     await signIn(page, "eitan.f@galiltc.co.il");
-    await expect(page.locator("#tile-news")).toContainText("Defense News");
+    await expect(page.locator("#tile-news")).toContainText("News");
     // two tiles wide, with the latest headlines on the tile itself
     const w = await page.evaluate(() => [document.getElementById("tile-news").offsetWidth, document.getElementById("tile-hr").offsetWidth]);
     expect(w[0]).toBeGreaterThan(w[1] * 2);

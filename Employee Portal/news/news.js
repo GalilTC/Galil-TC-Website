@@ -13,6 +13,7 @@
 
 var LANG = GalilPortal.applyLang();
 var HE = {
+  "Employee Portal · News": "פורטל העובדים · חדשות",
   "Employee Portal · Defense News": "פורטל העובדים · חדשות ביטחוניות",
   "Defense industry news": "חדשות התעשייה הביטחונית",
   "Search headlines and sources": "חיפוש בכותרות ובמקורות",

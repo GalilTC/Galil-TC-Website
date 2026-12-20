@@ -89,13 +89,11 @@ function wave() {
 /* the GALIL mark: a "G" between square brackets */
 function logo(size) {
   var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");
-  s.setAttribute("viewBox", "0 0 240 240"); s.setAttribute("width", size); s.setAttribute("height", size); s.setAttribute("aria-hidden", "true");
-  [["M78 34H42a10 10 0 00-10 10v152a10 10 0 0010 10h36M162 34h36a10 10 0 0110 10v152a10 10 0 01-10 10h-36", "var(--brand)", 18],
-   ["M148 92A44 44 0 10152 148V122H122", "var(--leaf)", 20]].forEach(function (d) {
-    var p = document.createElementNS(ns, "path");
-    p.setAttribute("d", d[0]); p.setAttribute("fill", "none"); p.setAttribute("stroke", d[1]); p.setAttribute("stroke-width", d[2]);
-    p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); s.appendChild(p);
-  });
+  s.setAttribute("viewBox", "0 0 36 36"); s.setAttribute("width", size); s.setAttribute("height", size); s.setAttribute("aria-hidden", "true");
+  var r = document.createElementNS(ns, "rect"); r.setAttribute("width", 36); r.setAttribute("height", 36); r.setAttribute("rx", 10); r.setAttribute("fill", "#1F3A66"); s.appendChild(r);
+  var p = document.createElementNS(ns, "path"); p.setAttribute("d", "M26 12.5A9 9 0 1 0 27 20h-8"); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#F08A24");
+  p.setAttribute("stroke-width", 3.4); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); s.appendChild(p);
+  var c = document.createElementNS(ns, "circle"); c.setAttribute("cx", 26.5); c.setAttribute("cy", 10.5); c.setAttribute("r", 2); c.setAttribute("fill", "#fff"); s.appendChild(c);
   return s;
 }
 

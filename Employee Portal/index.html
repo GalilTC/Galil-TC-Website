@@ -32,6 +32,7 @@
      (config.js decides where the data lives: this browser, GitHub or OneDrive) -->
 <script src="config.js"></script>
 <script src="shared/portal.js"></script>
+<script src="shared/shell.js?v=1"></script>
 <script>GalilPortal.applyLang();</script>
 <script src="vendor/msal-browser.min.js"></script>
 <script src="workdesk/workdesk-cloud.js"></script>
@@ -19260,8 +19261,10 @@ function MonthNav(p) {
 
 /* GALIL mark */
 function Mark(p) {
-  return h("svg", { className: "mark", viewBox: "0 7 40 34", "aria-hidden": "true", style: p.style },
-    h("path", { d: "M3 24 C 9 12, 15 12, 20 24 S 32 36, 37 24", fill: "none", stroke: p.color || C.green, strokeWidth: 4, strokeLinecap: "round" }));
+  return h("svg", { className: "mark", viewBox: "0 0 36 36", "aria-hidden": "true", style: p.style },
+    h("rect", { width: 36, height: 36, rx: 10, fill: "#1F3A66" }),
+    h("path", { d: "M26 12.5A9 9 0 1 0 27 20h-8", fill: "none", stroke: "#F08A24", strokeWidth: 3.4, strokeLinecap: "round", strokeLinejoin: "round" }),
+    h("circle", { cx: 26.5, cy: 10.5, r: 2, fill: "#fff" }));
 }
 
 /* small helpers used by modules */
@@ -25407,8 +25410,8 @@ function MobileApp(p) {
         acc.taskana !== "none" ? { k: "tasks", icon: "tasks", label: "My tasks in Taskana", href: "taskana/index.html#/my" } : null,
         acc.taskana !== "none" ? { k: "library", icon: "library", label: "Library in Taskana", href: "taskana/index.html#/library" } : null,
         acc.kb ? { k: "kb", icon: "book", label: "Knowledge Base", href: "kb/index.html" } : null,
-        acc.hr !== "none" ? { k: "hr", icon: "user", label: "HR", href: "hr/index.html" } : null,
-        acc.news ? { k: "news", icon: "globe", label: "Defense News", href: "news/index.html" } : null,
+        acc.hr !== "none" ? { k: "hr", icon: "user", label: "Human Resources", href: "hr/index.html" } : null,
+        acc.news ? { k: "news", icon: "globe", label: "News", href: "news/index.html" } : null,
         acc.handbook ? { k: "help", icon: "help", label: "Help — the Handbook", href: "handbook/index.html#workdesk" } : null]),
       h("section", { className: "mgroup" }, h("h5", null, "Settings"),
         h("div", { className: "mlist" },
@@ -25468,7 +25471,7 @@ function MobileApp(p) {
    Pages lets a browser keep them for ten minutes), then the page reloads —
    with the latest data too. On a touch screen, pulling the page down from the
    top does the same; everywhere, the ⟳ button in the header. */
-var REFRESH_FILES = ["index.html", "config.js", "shared/portal.js", "workdesk/workdesk-cloud.js", "workdesk/i18n.js", "workdesk/he.js",
+var REFRESH_FILES = ["index.html", "config.js", "shared/portal.js", "shared/shell.js", "shared/design.css", "workdesk/workdesk-cloud.js", "workdesk/i18n.js", "workdesk/he.js",
   "workdesk/workdesk-seed.js", "workdesk/portal-home.js", "manifest.webmanifest", "vendor/jsQR.js", "install/vendor/qrcode.js"];
 var _refreshing = false;
 function refreshApp() {
