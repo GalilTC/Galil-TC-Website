@@ -1,7 +1,7 @@
-// Re-shoots the Handbook's screenshots of Model Studio, HR and Defense News, in English (img/) and Hebrew (img/he/),
+// Re-shoots the Handbook's screenshots of HR and Defense News, in English (img/) and Hebrew (img/he/),
 // and the portal home with Defense News' headlines on its tile.
-// Run from tests/model-studio (for Playwright):  node ../../tools/handbook-shots-apps.js [en|he] [name,name…]
-// The pages are served over HTTP from here: Model Studio loads ES modules and WebAssembly, which file:// pages can't.
+// Run from tests/workdesk (for Playwright):  node ../../tools/handbook-shots-apps.js [en|he] [name,name…]
+// The pages are served over HTTP from here: some pages load ES modules, which file:// pages can't.
 // Defense News' feed is built only on deployment, so the shots read a few sample headlines (labelled as samples).
 const { chromium } = require(require.resolve("playwright", { paths: [process.cwd()] }));
 const http = require("http"), fs = require("fs"), path = require("path");
@@ -58,18 +58,12 @@ async function open(b, lang, opts = {}) {
       if (user) localStorage.setItem("galil-workdesk-session", user);
     } catch (e) {}
   }, [lang, opts.user || "u-eitan"]);
-  await page.goto(BASE + "index.html");             // the portal seeds WorkDesk's people, which HR and Model Studio read
+  await page.goto(BASE + "index.html");             // the portal seeds WorkDesk's people, which HR reads
   await page.waitForTimeout(800);
   if (opts.url) { await page.goto(BASE + opts.url); await page.waitForTimeout(900); }
   return { page, ctx };
 }
 async function shot(page, f, clip) { await page.evaluate(() => { const t = document.getElementById("toast"); if (t && document.querySelector(".tree")) t.style.visibility = "hidden"; }); await page.screenshot({ path: f, clip }); }
-async function studio(page) {
-  await page.click("#btn-sample-2");
-  await page.waitForFunction(() => /12/.test((document.getElementById("st-model") || {}).textContent || ""), null, { timeout: 120000 });
-  await page.waitForFunction(() => window.studio && window.studio.idle(), null, { timeout: 60000 });
-  await page.waitForTimeout(600);
-}
 
 const SCENES = [
   /* the portal home, with Defense News' headlines on its tile */
@@ -83,18 +77,7 @@ const SCENES = [
   ["h06-hr-survey", { url: "hr/index.html#/surveys/demo-sv-engagement" }, async ({ page }, f) => shot(page, f)],
   ["h07-hr-review", { url: "hr/index.html#/reviews/demo-rv-u-eitan" }, async ({ page }, f) => shot(page, f)],
   ["h08-hr-people", { url: "hr/index.html#/people" }, async ({ page }, f) => shot(page, f)],
-  ["h09-hr-kudos", { url: "hr/index.html#/kudos" }, async ({ page }, f) => shot(page, f)],
-  /* Model Studio */
-  ["s01-studio", { url: "studio/index.html", viewport: { width: 1500, height: 900 } }, async ({ page }, f) => { await studio(page); await shot(page, f); }],
-  ["s02-studio-procedure", { url: "studio/index.html", viewport: { width: 1500, height: 900 } }, async ({ page }, f) => {
-    await studio(page); await page.click("#proc-auto"); await page.waitForTimeout(500);
-    await page.locator("#proc-strip .card:not(.add)").nth(2).click();
-    await page.waitForFunction(() => window.studio.idle()); await page.waitForTimeout(700); await shot(page, f); }],
-  ["s03-studio-ipc", { url: "studio/index.html", viewport: { width: 1500, height: 900 } }, async ({ page }, f) => {
-    await studio(page); await page.click('.stab[data-stab="fig"]'); await page.click("#fig-balloon"); await page.waitForTimeout(300);
-    await page.click("#fig-add"); await page.waitForFunction(() => window.studio.idle()); await page.waitForTimeout(700); await shot(page, f); }],
-  ["s04-studio-publish", { url: "studio/index.html", viewport: { width: 1500, height: 900 } }, async ({ page }, f) => {
-    await studio(page); await page.click("#btn-publish"); await page.waitForTimeout(500); await page.locator("#dlg-publish").screenshot({ path: f }); }]
+  ["h09-hr-kudos", { url: "hr/index.html#/kudos" }, async ({ page }, f) => shot(page, f)]
 ];
 
 (async () => {

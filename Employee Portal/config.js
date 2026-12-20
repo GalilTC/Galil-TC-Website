@@ -19,7 +19,7 @@ var PORTAL_CONFIG = {
   domain: "@galiltc.co.il",
 
   /* Pilot: only these people can sign in to the portal (WorkDesk, Taskana,
-     the Handbook, the Knowledge Base, Model Studio, HR, Defense News).
+     the Handbook, the Knowledge Base, HR, Defense News).
      Everyone else sees "The portal is in a closed pilot". Empty the list
      to open the portal to everyone at the domain. */
   pilot: [

@@ -3,7 +3,7 @@
    GALIL Employee Portal — the home page.
 
    After signing in, everyone lands here: one tile per product — WorkDesk,
-   Taskana, the Handbook, the Knowledge Base, Model Studio, HR and Defense News — opened according to the
+   Taskana, the Handbook, the Knowledge Base, HR and Defense News — opened according to the
    person's portal access (shared/portal.js). This file also holds the
    language switch, the portal-access editor used under Management →
    People, and the portal's own styles (including the right-to-left
@@ -38,9 +38,6 @@ var PORTAL_CSS = [
 ".tile .ticon svg{width:30px;height:30px}",
 /* the Handbook's deep purple, lifted in the dark theme so it reads on the dark tile */
 ":root[data-theme=\"dark\"] #tile-handbook{--tc:#B48CE6!important;--tbg:rgba(180,140,230,.16)!important}",
-/* Model Studio's yellow: a bright band, and a darker gold for the text so it reads on white */
-"#tile-studio::before{background:#F5C400}",
-":root[data-theme=\"dark\"] #tile-studio{--tc:#F5C84C!important;--tbg:rgba(245,200,76,.16)!important}",
 /* Defense News' olive, lifted in the dark theme */
 ":root[data-theme=\"dark\"] #tile-news{--tc:#A9C16E!important;--tbg:rgba(169,193,110,.16)!important}",
 ".tile .tname{font:700 19px/1.2 var(--font)}",
@@ -153,7 +150,6 @@ var APP_GLYPHS = {
   taskana: [["rect", { x: 3.5, y: 4, width: 5, height: 15, rx: 1.5 }], ["rect", { x: 10, y: 4, width: 5, height: 10, rx: 1.5 }], ["rect", { x: 16.5, y: 4, width: 4, height: 7, rx: 1.5 }], ["path", { d: "M11.2 17.5l1.6 1.6 3.2-3.4" }]],
   handbook: [["path", { d: "M4 4.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H4z" }], ["path", { d: "M20 4.5h-4.5A2.5 2.5 0 0 0 13 7v13a2.5 2.5 0 0 1 2.5-2.5H20z" }], ["path", { d: "M6.5 8.5h3.5M6.5 11.5h3.5" }]],
   kb: [["path", { d: "M9 18h6M10 21h4" }], ["path", { d: "M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z" }], ["path", { d: "M12 7v3.5M10.4 9h3.2" }]],
-  studio: [["path", { d: "M12 2.8l8 4.5v9.4l-8 4.5-8-4.5V7.3z" }], ["path", { d: "M4 7.3l8 4.5 8-4.5M12 11.8v9.4" }]],
   hr: [["circle", { cx: 9, cy: 8, r: 3.2 }], ["path", { d: "M3.5 19.5c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5" }], ["path", { d: "M17.5 12.8l-.9-.8c-1.3-1.2-2.1-1.9-2.1-2.9 0-.8.6-1.4 1.4-1.4.5 0 .9.2 1.2.6.3-.4.7-.6 1.2-.6.8 0 1.4.6 1.4 1.4 0 1-.8 1.7-2.1 2.9z" }]],
   news: [["path", { d: "M4 5h12v14H6a2 2 0 0 1-2-2z" }], ["path", { d: "M16 9h4v8a2 2 0 0 1-4 0" }], ["path", { d: "M7.5 9h5M7.5 12.5h5M7.5 16h3" }]],
   install: [["rect", { x: 7, y: 2.5, width: 10, height: 19, rx: 2.5 }], ["path", { d: "M12 7v7M9.3 11.5L12 14.2l2.7-2.7M10.5 18.5h3" }]]
@@ -259,12 +255,6 @@ function PortalHome(p) {
       open: go("kb/index.html")
     },
     {
-      k: "studio", name: "Model Studio", on: acc.studio, desktopOnly: true, color: "#946C00", bg: "rgba(245,196,0,.24)",
-      desc: "Open CAD and 3D models, write assembly and disassembly procedures, animate them, build illustrated parts catalogues and publish interactive manuals.",
-      stats: [h(Chip, { key: "c", k: "mut" }, "STEP · IGES · glTF · OBJ · STL"), h(Chip, { key: "p", k: "amber" }, "Procedures · IPC · IETM")],
-      open: go("studio/index.html")
-    },
-    {
       k: "hr", name: "HR", on: acc.hr !== "none", color: "#BE185D", bg: "rgba(190,24,93,.11)",
       desc: "Company news, events and RSVPs, surveys, performance reviews, the people directory and recognition — everything people-related in one place.",
       stats: acc.hr === "none" ? [] : [h(Chip, { key: "r", k: "pink" }, tr(acc.hr === "Admin" ? "HR admin" : "Member")), h(Chip, { key: "c", k: "mut" }, "News · Events · Surveys · Reviews")],
@@ -308,7 +298,6 @@ function PortalHome(p) {
       /* birthday reminders: colleagues' birthdays this week (people may keep theirs private) */
       h(BirthdayBanner, { db: db, days: 7, id: "home-birthdays", title: "Birthdays this week", mb: 0 }),
 
-      /* Model Studio is for computers: no tile on phones and tablets */
       h("div", { className: "tiles", role: "list" }, tiles.filter(function (t) { return !(t.desktopOnly && GalilPortal.isMobileDevice()); }).map(function (t) {
         /* a wide tile holds links of its own, so it is not one button: the heading and "Open" lead to the app */
         if (t.wide && t.on) return h("div", { key: t.k, role: "listitem", id: "tile-" + t.k, className: "tile wide", style: { "--tc": t.color, "--tbg": t.bg } },
@@ -339,7 +328,7 @@ function PortalHome(p) {
         h("a", { href: "install/index.html" }, h(AppGlyph, { kind: "install", style: { width: 16, height: 16 } }), "Install on your phone")),
 
       h("div", { className: "hubfoot" },
-        h("span", null, "GALIL Employee Portal · WorkDesk · Taskana · Handbook · Knowledge Base · Model Studio · HR · Defense News"),
+        h("span", null, "GALIL Employee Portal · WorkDesk · Taskana · Handbook · Knowledge Base · HR · Defense News"),
         h("span", null, WDCloud.remote ? (WDCloud.storage === "github" ? "Data: GitHub" : "Data: OneDrive") : "Data: this browser (demo)"))));
 }
 
@@ -351,9 +340,8 @@ function AccessChips(p) {
     a.taskana !== "none" ? h(Chip, { k: "blue", title: "Taskana" }, "Taskana · ", tr(a.taskana)) : null,
     a.handbook ? h(Chip, { k: "mut", title: "Handbook" }, "Handbook") : null,
     a.kb ? h(Chip, { k: "teal", title: "Knowledge Base" }, "KB") : null,
-    a.studio ? h(Chip, { k: "amber", title: "Model Studio" }, "Studio") : null,
     a.hr !== "none" ? h(Chip, { k: "pink", title: "HR" }, "HR", a.hr === "Admin" ? " · " : null, a.hr === "Admin" ? tr("Admin") : null) : null,
-    !a.workdesk && a.taskana === "none" && !a.handbook && !a.kb && !a.studio && a.hr === "none" ? h("span", { className: "cap" }, "No access") : null);
+    !a.workdesk && a.taskana === "none" && !a.handbook && !a.kb && a.hr === "none" ? h("span", { className: "cap" }, "No access") : null);
 }
 function AccessModal(p) {
   var person = p.person, cur = GalilPortal.access(Object.assign({}, person, { isActive: true, pendingActivation: false }));
@@ -366,11 +354,11 @@ function AccessModal(p) {
       h("div", { className: "grow col", style: { gap: 2 } }, h("b", null, label), h("span", { className: "cap" }, hint)));
   };
   function save() {
-    var same = f.workdesk === def.workdesk && f.taskana === def.taskana && f.handbook === def.handbook && f.kb === def.kb && f.studio === def.studio && f.hr === def.hr;
+    var same = f.workdesk === def.workdesk && f.taskana === def.taskana && f.handbook === def.handbook && f.kb === def.kb && f.hr === def.hr;
     p.mutate(function (d) {
       var t = byId(d.users, person.id); if (!t) return;
       var before = t.access || null;
-      if (same) delete t.access; else t.access = { workdesk: f.workdesk, taskana: f.taskana, handbook: f.handbook, kb: f.kb, studio: f.studio, hr: f.hr };
+      if (same) delete t.access; else t.access = { workdesk: f.workdesk, taskana: f.taskana, handbook: f.handbook, kb: f.kb, hr: f.hr };
       audit(d, p.user.id, "Portal access changed for " + t.fullName, "users", t.id, before, t.access || null);
     });
     toast("Portal access saved.", "ok");
@@ -396,7 +384,6 @@ function AccessModal(p) {
         h("div", { className: "cap" }, "Admin: everything · Manager: any task, project settings · Member: tasks · External: only their own tasks · Viewer: read and comment.")),
       check("handbook", "Handbook", "The user guide to the portal, WorkDesk and Taskana."),
       check("kb", "Knowledge Base", "Onboarding, company rules and training material."),
-      check("studio", "Model Studio", "CAD and 3D models: procedures, animations, illustrated parts catalogues and interactive manuals."),
       h("div", { className: "panel pad col", style: { gap: 6 } },
         h("b", null, "HR"),
         h("span", { className: "cap" }, "Company news, events, surveys, performance reviews, the directory and recognition."),
@@ -406,7 +393,7 @@ function AccessModal(p) {
           onChange: function (e) { up("hr", e.target.value); }
         }),
         h("div", { className: "cap" }, "Admin: publishes news, events and surveys, runs review cycles and sees every result · Member: reads, RSVPs, answers surveys and takes part in reviews.")),
-      h("div", { className: "cap" }, tr("Role defaults for {role}: WorkDesk {wd} · Taskana {tk} · Handbook {hb} · Knowledge Base {kb} · Model Studio {ms} · HR {hr}.", {
-        role: tr(roleName(person.role)), wd: tr(def.workdesk ? "yes" : "no"), tk: tr(def.taskana), hb: tr(def.handbook ? "yes" : "no"), kb: tr(def.kb ? "yes" : "no"), ms: tr(def.studio ? "yes" : "no"), hr: tr(def.hr === "none" ? "no" : def.hr)
+      h("div", { className: "cap" }, tr("Role defaults for {role}: WorkDesk {wd} · Taskana {tk} · Handbook {hb} · Knowledge Base {kb} · HR {hr}.", {
+        role: tr(roleName(person.role)), wd: tr(def.workdesk ? "yes" : "no"), tk: tr(def.taskana), hb: tr(def.handbook ? "yes" : "no"), kb: tr(def.kb ? "yes" : "no"), hr: tr(def.hr === "none" ? "no" : def.hr)
       }))));
 }
