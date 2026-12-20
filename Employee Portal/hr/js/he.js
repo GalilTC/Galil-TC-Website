@@ -5,6 +5,7 @@
 var HR_HE = {
 /* top bar, tabs, start-up */
 "GALIL HR": "משאבי אנוש · גליל",
+"Employee Portal · Human Resources": "פורטל העובדים · משאבי אנוש",
 "Employee Portal · HR": "פורטל העובדים · משאבי אנוש",
 "Employee Portal home": "דף הבית של פורטל העובדים",
 "WorkDesk — time and leave": "WorkDesk — שעות וחופשות",

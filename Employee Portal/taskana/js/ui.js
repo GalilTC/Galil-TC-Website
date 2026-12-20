@@ -224,7 +224,7 @@ function sidebar() {
         h("button", { onclick: function () { openModal({ kind: "data" }); } }, icon("data"), tr("Data"))))),
     h("div", { class: "scrim-side", onclick: function () { ui.sideOpen = false; render(); } })];
 }
-function isDark() { return db.settings.theme ? db.settings.theme === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+function isDark() { if (document.documentElement.classList.contains("embed")) return GalilPortal.theme() === "dark"; return db.settings.theme ? db.settings.theme === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
 /* the language is the Employee Portal's: switching it here switches every part of the portal */
 function setLang(l) { GalilPortal.setLang(l); }
 if (window.matchMedia) try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { if (!db.settings.theme) render(); }); } catch (e) {}

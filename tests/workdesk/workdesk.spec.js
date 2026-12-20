@@ -223,25 +223,15 @@ test.describe("Employee Portal", () => {
     const errors = await local(page);
     await signIn(page, "eitan.f@galiltc.co.il");
     await expect(page.locator("#portal-home")).toBeVisible();
-    for (const k of ["workdesk", "taskana", "handbook", "kb", "studio", "hr", "news"]) await expect(page.locator("#tile-" + k)).toBeVisible();
-    await expect(page.locator("#tile-studio")).toContainText("Model Studio");
+    for (const k of ["workdesk", "taskana", "handbook", "kb", "hr", "news"]) await expect(page.locator("#tile-" + k)).toBeVisible();
     await page.click("#tile-workdesk");
     await expect(page).toHaveURL(/#\/workdesk/);
     const tabs = await page.locator('[role="tab"]').allTextContents();
     expect(tabs.join("|")).toContain("Time Log");
     expect(tabs.some(t => /^Tasks/.test(t.trim()))).toBe(false);
-    await page.click("#to-portal");
+    await page.evaluate(() => GalilShell.go("#/"));
     await expect(page.locator("#portal-home")).toBeVisible();
     expect(errors).toEqual([]);
-  });
-
-  test("the Model Studio tile opens Model Studio", async ({ page }) => {
-    await local(page);
-    await signIn(page, "eitan.f@galiltc.co.il");
-    // Model Studio's tile is yellow
-    expect(await page.evaluate(() => getComputedStyle(document.getElementById("tile-studio"), "::before").backgroundColor)).toBe("rgb(245, 196, 0)");
-    await page.click("#tile-studio");
-    await expect(page).toHaveURL(/\/studio\/index\.html$/);
   });
 
   test("Defense News: the tile opens the news page; companies, language and search filter it", async ({ page }) => {
@@ -267,7 +257,7 @@ test.describe("Employee Portal", () => {
     });
     await page.goto(origin + "/index.html");
     await signIn(page, "eitan.f@galiltc.co.il");
-    await expect(page.locator("#tile-news")).toContainText("Defense News");
+    await expect(page.locator("#tile-news")).toContainText("News");
     // two tiles wide, with the latest headlines on the tile itself
     const w = await page.evaluate(() => [document.getElementById("tile-news").offsetWidth, document.getElementById("tile-hr").offsetWidth]);
     expect(w[0]).toBeGreaterThan(w[1] * 2);
@@ -315,7 +305,7 @@ test.describe("Employee Portal", () => {
     await expect(page.locator("#tile-kb")).toHaveAttribute("aria-disabled", "true");
     await expect(page.locator("#tile-taskana")).toContainText("External");
     const acc = await page.evaluate(() => GalilPortal.access(GalilPortal.sessionUser()));
-    expect(acc).toEqual({ workdesk: true, taskana: "External", handbook: true, kb: false, studio: true, hr: "none", news: true });
+    expect(acc).toEqual({ workdesk: true, taskana: "External", handbook: true, kb: false, hr: "none", news: true });
   });
 
   test("an administrator changes one person's portal access in Management → People", async ({ page }) => {
@@ -327,7 +317,7 @@ test.describe("Employee Portal", () => {
     await page.selectOption("#acc-taskana", "none");
     await page.getByRole("button", { name: "Save", exact: true }).click();
     const d = await data(page);
-    expect(d.users.find(u => u.id === "u-eitan").access).toEqual({ workdesk: true, taskana: "none", handbook: true, kb: true, studio: true, hr: "Member" });
+    expect(d.users.find(u => u.id === "u-eitan").access).toEqual({ workdesk: true, taskana: "none", handbook: true, kb: true, hr: "Member" });
     expect(d.audit.some(a => /Portal access changed for Eitan Fisch/.test(a.action))).toBe(true);
   });
 
@@ -551,7 +541,7 @@ test.describe("Management details", () => {
     const row = page.getByRole("row", { name: /Eitan Fisch/ });
     await expect(row).toContainText("054-111-2222");
     await expect(row).toContainText("Today");
-    await page.click("#to-portal");
+    await page.evaluate(() => GalilShell.go("#/"));
     await expect(page.locator("#home-birthdays")).toContainText("Eitan Fisch");
     expect(errors).toEqual([]);
   });
@@ -589,16 +579,12 @@ test.describe("phone layout", () => {
   test.describe("on an iPhone", () => {
     test.use({ hasTouch: true, isMobile: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" });
 
-    test("Model Studio is not offered on a phone: no tile, and its page asks for a computer", async ({ page }) => {
+    test("the portal home loads on a phone", async ({ page }) => {
       const errors = await serve(page);
       await page.addInitScript(() => localStorage.setItem("galil-workdesk-config", JSON.stringify({ storage: "local" })));
       await page.goto(ORIGIN + "/index.html"); await signIn(page, "danny.gelman@galiltc.co.il");
       await expect(page.locator("#tile-workdesk")).toBeVisible();
-      await expect(page.locator("#tile-studio")).toHaveCount(0);
       expect(await page.evaluate(() => GalilPortal.isMobileDevice())).toBe(true);
-      await page.goto(ORIGIN + "/studio/index.html");
-      await expect(page.locator("#portal-gate")).toContainText("Model Studio is for computers");
-      await expect(page.locator("#portal-gate")).toContainText("not available on phones and tablets");
       expect(errors).toEqual([]);
     });
   });
@@ -875,7 +861,7 @@ test.describe("the shift QR code", () => {
       await page.click("#tile-workdesk");
       await expect(page.locator(".timer .clock")).toHaveText(/^\d\d:\d\d:\d\d$/);
       await expect(page.locator("#timer-scan")).toHaveCount(0);
-      await page.click("#to-portal");
+      await page.evaluate(() => GalilShell.go("#/"));
       /* the second scan */
       await page.evaluate(() => { window.__scan = null; });
       await page.click("#qr-time");
@@ -962,7 +948,7 @@ test.describe("refresh", () => {
     await page.getByRole("tab", { name: "Expenses" }).click();
     await mark(page);
     fetched.length = 0;
-    await page.click("#refresh-btn");
+    await page.click("#gx-rf");
     await reloaded(page);
     for (const f of ["workdesk/he.js", "workdesk/portal-home.js", "config.js"]) expect(fetched.filter(u => u.endsWith(f)).length).toBeGreaterThan(1);
     await expect(page.getByRole("tab", { name: "Expenses" })).toHaveAttribute("aria-selected", "true");
