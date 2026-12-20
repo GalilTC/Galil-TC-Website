@@ -229,7 +229,7 @@ test.describe("Employee Portal", () => {
     const tabs = await page.locator('[role="tab"]').allTextContents();
     expect(tabs.join("|")).toContain("Time Log");
     expect(tabs.some(t => /^Tasks/.test(t.trim()))).toBe(false);
-    await page.click("#to-portal");
+    await page.evaluate(() => GalilShell.go("#/"));
     await expect(page.locator("#portal-home")).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -541,7 +541,7 @@ test.describe("Management details", () => {
     const row = page.getByRole("row", { name: /Eitan Fisch/ });
     await expect(row).toContainText("054-111-2222");
     await expect(row).toContainText("Today");
-    await page.click("#to-portal");
+    await page.evaluate(() => GalilShell.go("#/"));
     await expect(page.locator("#home-birthdays")).toContainText("Eitan Fisch");
     expect(errors).toEqual([]);
   });
@@ -861,7 +861,7 @@ test.describe("the shift QR code", () => {
       await page.click("#tile-workdesk");
       await expect(page.locator(".timer .clock")).toHaveText(/^\d\d:\d\d:\d\d$/);
       await expect(page.locator("#timer-scan")).toHaveCount(0);
-      await page.click("#to-portal");
+      await page.evaluate(() => GalilShell.go("#/"));
       /* the second scan */
       await page.evaluate(() => { window.__scan = null; });
       await page.click("#qr-time");
@@ -948,7 +948,7 @@ test.describe("refresh", () => {
     await page.getByRole("tab", { name: "Expenses" }).click();
     await mark(page);
     fetched.length = 0;
-    await page.click("#refresh-btn");
+    await page.click("#gx-rf");
     await reloaded(page);
     for (const f of ["workdesk/he.js", "workdesk/portal-home.js", "config.js"]) expect(fetched.filter(u => u.endsWith(f)).length).toBeGreaterThan(1);
     await expect(page.getByRole("tab", { name: "Expenses" })).toHaveAttribute("aria-selected", "true");

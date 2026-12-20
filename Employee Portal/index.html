@@ -25,6 +25,7 @@
   #boot pre{max-width:640px;white-space:pre-wrap;text-align:left;color:#C0392B;font-size:12px}
 </style>
 <link rel="stylesheet" href="shared/design.css?v=1">
+<link rel="stylesheet" href="shared/kit.css?v=1">
 </head>
 <body>
 <div id="root"></div>
@@ -19261,10 +19262,9 @@ function MonthNav(p) {
 
 /* GALIL mark */
 function Mark(p) {
-  return h("svg", { className: "mark", viewBox: "0 0 36 36", "aria-hidden": "true", style: p.style },
-    h("rect", { width: 36, height: 36, rx: 10, fill: "#1F3A66" }),
-    h("path", { d: "M26 12.5A9 9 0 1 0 27 20h-8", fill: "none", stroke: "#F08A24", strokeWidth: 3.4, strokeLinecap: "round", strokeLinejoin: "round" }),
-    h("circle", { cx: 26.5, cy: 10.5, r: 2, fill: "#fff" }));
+  return h("svg", { className: "mark", viewBox: "0 0 240 240", "aria-hidden": "true", style: p.style },
+    h("path", { d: "M78 34H42a10 10 0 00-10 10v152a10 10 0 0010 10h36M162 34h36a10 10 0 0110 10v152a10 10 0 01-10 10h-36", fill: "none", stroke: p.color || "currentColor", strokeWidth: 18, strokeLinecap: "round", strokeLinejoin: "round" }),
+    h("path", { d: "M148 92A44 44 0 10152 148V122H122", fill: "none", stroke: "#F08A24", strokeWidth: 20, strokeLinecap: "round", strokeLinejoin: "round" }));
 }
 
 /* small helpers used by modules */
@@ -25471,7 +25471,7 @@ function MobileApp(p) {
    Pages lets a browser keep them for ten minutes), then the page reloads —
    with the latest data too. On a touch screen, pulling the page down from the
    top does the same; everywhere, the ⟳ button in the header. */
-var REFRESH_FILES = ["index.html", "config.js", "shared/portal.js", "shared/shell.js", "shared/design.css", "workdesk/workdesk-cloud.js", "workdesk/i18n.js", "workdesk/he.js",
+var REFRESH_FILES = ["index.html", "config.js", "shared/portal.js", "shared/shell.js", "shared/design.css", "shared/kit.css", "shared/embed.js", "workdesk/workdesk-cloud.js", "workdesk/i18n.js", "workdesk/he.js",
   "workdesk/workdesk-seed.js", "workdesk/portal-home.js", "manifest.webmanifest", "vendor/jsQR.js", "install/vendor/qrcode.js"];
 var _refreshing = false;
 function refreshApp() {

@@ -123,7 +123,7 @@ test("the CEO resets a forgotten password; the person chooses a new one at the n
   expect(u.mustChangePassword).toBe(true);
   expect(await page.evaluate(() => GalilPortal.sha256("abc"))).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
 
-  await page.getByRole("button", { name: "Back to the Employee Portal home" }).click();
+  await page.evaluate(() => GalilShell.go("#/"));
   await page.getByRole("button", { name: /Sign out/ }).first().click();
   await expect(page.locator("#si-email")).toBeVisible();
   await signIn(page, "daniel.barak@galiltc.co.il", "Temporary-Reset-1");

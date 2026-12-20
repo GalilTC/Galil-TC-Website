@@ -44,6 +44,14 @@ administrator sets it up.
 
 ### How the pieces fit
 
+- **One shell.** `index.html` is also the shell: a side rail with the apps
+  (the GALIL mark brings you home), a top bar with where you are, search
+  (Ctrl K) and Refresh, and Settings (language, theme, density, text size,
+  motion, home widgets). Home and WorkDesk run in the page; Taskana, the
+  Handbook, the Knowledge Base, Human Resources and News open in frames inside
+  it (`shared/shell.js`, with `shared/embed.js` and `shared/kit.css` adapting
+  each app). Routes: `#/` home, `#/workdesk/<tab>`, `#/a/<app>[/<path>]`. Every
+  app still works on its own address too.
 - **One sign-in.** `index.html` is the portal: sign-in (Microsoft Entra ID, or
   email and password), the home page, and WorkDesk at `#/workdesk/<tab>`.
   Taskana, the Handbook, the Knowledge Base and HR read the same session through

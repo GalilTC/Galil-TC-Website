@@ -215,6 +215,15 @@ function NewsHeadlines(p) {
 }
 
 /* ---------- the home page ---------- */
+function GlanceHours(wk, target) {
+  var r = 21, c = 2 * Math.PI * r, pr = Math.min(1, target ? wk / target : 0);
+  return h("div", { className: "gl ring" },
+    h("svg", { viewBox: "0 0 54 54", width: 54, height: 54, "aria-hidden": "true" },
+      h("circle", { cx: 27, cy: 27, r: r, fill: "none", stroke: "var(--line)", strokeWidth: 6 }),
+      h("circle", { cx: 27, cy: 27, r: r, fill: "none", stroke: "var(--tc0,#F08A24)", strokeWidth: 6, strokeLinecap: "round", strokeDasharray: c.toFixed(1), strokeDashoffset: (c * (1 - pr)).toFixed(1), transform: "rotate(-90 27 27)" })),
+    h("div", null, h("b", null, num(wk), h("small", null, " / ", num(target), " ", tr("h"))), h("span", null, tr("Hours this week"))));
+}
+
 function PortalHome(p) {
   var db = p.db, user = p.user, acc = GalilPortal.access(user);
   var hour = new Date().getHours();
@@ -222,7 +231,12 @@ function PortalHome(p) {
   var wk = weekHours(db, user.id);
   var myPending = db.entries.filter(function (e) { return e.assignee === user.id && e.status === "pending"; }).length;
   var tk = acc.taskana !== "none" ? taskanaSummary(user) : null;
-  var go = function (href) { return function () { location.href = href; }; };
+  var go = function (href) {
+    return function () {
+      var m = /^(taskana|handbook|kb|hr|news)\/index\.html(?:#\/?(.*))?$/.exec(href);
+      if (m && window.GalilShell) window.GalilShell.go("#/a/" + m[1] + (m[2] ? "/" + m[2] : "")); else location.href = href;
+    };
+  };
 
   var tiles = [
     {
@@ -291,6 +305,13 @@ function PortalHome(p) {
           h("h1", null, tr(greet, { name: firstName(user) })),
           h("div", { className: "cap" }, ilLong(todayStr()), " · ", "Where would you like to start?")),
         h(Btn, { kind: "t", onClick: p.onSignOut }, "Sign out")),
+
+      /* this week at a glance: hours against the target, what waits for you, your tasks */
+      acc.workdesk || tk ? h("div", { className: "glance", id: "home-glance" },
+        acc.workdesk ? GlanceHours(wk, Number(user.weeklyHours || (db.settings && db.settings.weeklyHours) || 42)) : null,
+        acc.workdesk && p.approvals ? h("button", { type: "button", className: "gl warn", onClick: function () { p.onOpen("approvals"); } }, h("b", null, p.approvals), h("span", null, tr("Waiting for your approval"))) : null,
+        tk ? h("button", { type: "button", className: "gl", onClick: go("taskana/index.html#/my") }, h("b", null, tk.open), h("span", null, tr("Open tasks"))) : null,
+        tk && tk.overdue ? h("button", { type: "button", className: "gl bad", onClick: go("taskana/index.html#/my") }, h("b", null, tk.overdue), h("span", null, tr("Overdue"))) : null) : null,
 
       /* phones: QR time reporting — scan the shift code on the desk */
       acc.workdesk && can(user, "reportOwnTime") && GalilPortal.isMobileDevice() ? h(QRTimeCard, { db: db, user: user }) : null,

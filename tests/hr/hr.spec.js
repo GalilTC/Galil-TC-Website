@@ -77,17 +77,17 @@ test("the portal home has an HR tile; contractors have no HR", async ({ page }) 
   await page.goto(ORIGIN + "/index.html");
   await page.evaluate(() => localStorage.setItem("galil-workdesk-session", "u-eitan"));
   await page.goto(ORIGIN + "/index.html");
-  await expect(page.locator("#tile-hr")).toContainText("HR");
+  await expect(page.locator("#tile-hr")).toContainText("Human Resources");
   await page.click("#tile-hr");
-  await expect(page).toHaveURL(/\/hr\/index\.html$/);
-  await expect(page.locator("#tab-surveys")).toBeVisible();
+  await expect(page).toHaveURL(/#\/a\/hr/);
+  await expect(page.frameLocator("iframe.on").locator("#tab-surveys")).toBeVisible();
   expect(await page.evaluate(() => GalilPortal.access(GalilPortal.sessionUser()).hr)).toBe("Member");
 
   await page.evaluate(() => localStorage.setItem("galil-workdesk-session", "u-gil"));
   await page.goto(ORIGIN + "/index.html");
   await expect(page.locator("#tile-hr")).toHaveAttribute("aria-disabled", "true");
   await page.goto(ORIGIN + "/hr/index.html");
-  await expect(page.getByText("No access to HR")).toBeVisible();
+  await expect(page.getByText("No access to Human Resources")).toBeVisible();
 
   /* the CEO, Operations and the office are HR admins */
   const roles = await page.evaluate(() => ["u-tamir", "u-inon", "u-office", "u-danny"].map(id => GalilPortal.access(GalilPortal.workdesk().users.find(u => u.id === id)).hr));

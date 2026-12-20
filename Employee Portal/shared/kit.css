@@ -1,0 +1,80 @@
+/* =====================================================================
+   GALIL portal kit — how the apps look inside the shell.
+   Loaded by every app and by index.html, last.
+   · html.gx-on (not .embed): the portal page itself — the home page and
+     WorkDesk — sits beside the shell's rail and under its top bar, so the
+     controls the shell already has (logo, refresh, theme, language, profile,
+     links to other apps) are tucked away and the rest is restyled lightly.
+   · html.embed: an app running in a frame of the shell — its own logo bar
+     is dropped and what is left (search, tabs, side menu) is restyled.
+   Nothing here removes a feature; it only hides a duplicate control.
+   ===================================================================== */
+:root{--k-bg:#F3F5F9;--k-panel:#fff;--k-ink:#14233F;--k-muted:#66748C;--k-line:#E0E6F0;--k-accent:#F08A24}
+:root[data-theme="dark"]{--k-bg:#0C111A;--k-panel:#141B27;--k-ink:#E6ECF6;--k-muted:#93A0B6;--k-line:#243044}
+
+/* ---------- the portal page inside the shell: home and WorkDesk ---------- */
+/* the home page's own bar keeps only the sync status chip (where the data is saved) */
+html.gx-on .hubtop{position:static;background:transparent !important;color:var(--k-muted) !important;padding:6px 22px 0;justify-content:flex-end;min-height:0}
+html.gx-on .hubtop > *:not(.brand){display:none !important}
+html.gx-on .hubtop .brand > :not(.chip):not(.syncdock):not(#wd-sync){display:none !important}
+html.gx-on .topbar{background:var(--k-panel) !important;color:var(--k-ink) !important;border-bottom:1px solid var(--k-line);padding:6px 20px}
+html.gx-on .topbar .brand > :not(.chip):not(.syncdock):not(#wd-sync),
+html.gx-on .topbar #to-portal,
+html.gx-on .topbar #refresh-btn,
+html.gx-on .topbar #refresh-btn + .iconbtn,
+html.gx-on .topbar .langsw,
+html.gx-on .topbar a.iconbtn[href*="kb/"],
+html.gx-on .topbar a.iconbtn[href*="handbook/"],
+html.gx-on .topbar .who{display:none !important}
+html.gx-on .topbar .iconbtn{color:var(--k-ink)}
+html.gx-on .topbar .iconbtn:hover{background:var(--k-line)}
+html.gx-on .tabs{background:var(--k-panel) !important;border-bottom:1px solid var(--k-line);padding:0 20px}
+html.gx-on .tab{color:var(--k-muted);border-radius:0;border-bottom:3px solid transparent;box-shadow:none !important}
+html.gx-on .tab:hover{background:transparent;color:var(--k-ink)}
+html.gx-on .tab.on{background:transparent !important;color:var(--k-ink);border-bottom-color:var(--k-accent)}
+
+/* ---------- an app in a frame of the shell ---------- */
+html.embed .topbar{background:var(--k-panel) !important;color:var(--k-ink) !important;border-bottom:1px solid var(--k-line) !important;position:sticky;top:0}
+html.embed .topbar .wordmark,
+html.embed .topbar .who,
+html.embed .topbar .iconlink,
+html.embed .topbar .sep,
+html.embed .topbar .langbtn,
+html.embed .topbar .themebtn{display:none !important}
+html.embed .topbar .topbar-in{min-height:52px;padding-block:6px}
+html.embed .topbar:not(:has(.search)):not(:has(.sync)){display:none}
+html.embed .topbar .search input{background:var(--k-bg) !important;color:var(--k-ink) !important;border:1px solid var(--k-line) !important}
+html.embed .topbar .search input::placeholder{color:var(--k-muted)}
+html.embed .topbar .search .ic{color:var(--k-muted)}
+html.embed .topbar .sync{color:var(--k-muted)}
+/* Taskana */
+html.embed .side .brand,
+html.embed .side .portal-link,
+html.embed .side .me .out,
+html.embed .side .me .row button:not(:last-child){display:none !important}
+html.embed .side{padding-top:14px}
+
+/* ---------- home page ---------- */
+html.gx-on .hub{background:var(--k-bg)}
+html.gx-on .hubwrap{max-width:1240px}
+html.gx-on .tile::before{height:0 !important}
+html.gx-on .tile{background:linear-gradient(180deg,color-mix(in srgb,var(--tc,#888) 10%,var(--surface,#fff)) 0,var(--surface,#fff) 120px)}
+.glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gl{display:flex;align-items:center;gap:14px;text-align:start;background:var(--surface,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font:inherit;color:var(--ink);box-shadow:0 1px 2px var(--shadow),0 10px 28px -18px var(--shadow2)}
+button.gl{cursor:pointer}
+button.gl:hover{border-color:var(--k-accent)}
+.gl b{font-size:28px;font-weight:800;line-height:1.05;display:block;font-variant-numeric:tabular-nums}
+.gl b small{font-size:14px;font-weight:600;color:var(--muted)}
+.gl span{font-size:12.5px;color:var(--muted)}
+.gl.warn{border-color:color-mix(in srgb,var(--amber,#E0A020) 55%,var(--line))}
+.gl.bad{border-color:color-mix(in srgb,var(--err,#D05040) 55%,var(--line))}
+.gl.bad b{color:var(--err,#C0392B)}
+.gl.ring{padding-block:10px}
+
+/* WorkDesk's own bar, now only Back and two icon buttons: keep it slim */
+html.gx-on .topbar{min-height:0;padding-block:2px}
+html.gx-on .topbar .iconbtn{min-height:40px}
+
+html.gx-on #wd-sync.float{inset-inline-start:276px !important}
+
+html.gx-on .brand .chip,html.gx-on .brand #wd-sync{background:var(--k-panel) !important;color:var(--k-muted) !important;border:1px solid var(--k-line) !important;letter-spacing:0 !important;font-size:12px !important}
