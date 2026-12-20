@@ -7,7 +7,6 @@ on:
       - "Website/**"
       - "Employee Portal/**"
       - "Welcome/**"
-      - "Projects/**"
       - "tools/model-studio-redirect.html"
       - "tools/defense-news.js"
       - ".github/workflows/deploy-pages.yml"
@@ -61,7 +60,6 @@ jobs:
           cp -r Website/dist/. pages-dist/
           cp -r "Employee Portal" pages-dist/employee-portal
           cp -r Welcome pages-dist/welcome
-          cp -r Projects pages-dist/projects
           mkdir -p pages-dist/model-studio
           cp tools/model-studio-redirect.html pages-dist/model-studio/index.html
 
