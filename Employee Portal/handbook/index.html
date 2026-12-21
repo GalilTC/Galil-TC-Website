@@ -810,12 +810,12 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
   </section>
 
   <!-- ============ 10 ============ -->
-  <section class="ch" id="ch-budgets" data-title="Management" data-caps="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageClientsProjects,manageEmployeesRoles">
+  <section class="ch" id="ch-budgets" data-title="Management" data-caps="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageClientsProjects,manageEmployeesRoles,resetPasswords">
     <div class="ch-head"><span class="ch-num">10</span><h2>Management</h2></div>
     <p class="lede">The day-to-day operational tab — budgets, work orders and the company's master records — behind one <strong>Management</strong> tab in the top bar. Up to V7, budgets and work orders lived on their own tab while people, assignments, clients, projects, expense types and the verification queue lived behind the <i class="ui-ic" data-ic="settings"></i> button; V7.1 brings all of it together here. Its sub-tabs run, left to right: <strong>People · Teams · Clients · Projects · Work Orders · Budgets · Assignments &amp; Allowances · Expense Types · Verification Queue</strong>, with <strong>Pending Activation</strong> last for Operations and the CEO. Which of them you see depends on your role. For how these records relate to each other, see <a href="#ch-model">How WorkDesk fits together</a>. Everything kept here — people, clients, projects and work orders — also appears in Taskana, read-only, as soon as it is saved.</p>
     <div class="films" data-films="workdesk-management-work-desktop"></div>
     <div class="locked-note"></div>
-    <div class="perm" data-perm="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageTeams,manageClientsProjects,manageEmployeesRoles"></div>
+    <div class="perm" data-perm="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageTeams,manageClientsProjects,manageEmployeesRoles,resetPasswords"></div>
 
     <div class="note">
       <span class="tag">Who sees what</span>
@@ -933,6 +933,7 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
     <h3>People</h3>
     <div class="films" data-films="workdesk-management-people-desktop"></div>
     <p>Everyone, with email, role, team, manager and status. Operations Managers and the CEO change roles from the dropdown here and can <strong>Deactivate</strong> or <strong>Reactivate</strong> an account — except their own, which another administrator changes. Everyone else sees the same list read-only. Click an email address to copy it — every email address in WorkDesk works the same way. The <strong>Used by</strong> column counts the records each person is attached to. The <strong>Portal access</strong> column shows which parts of the portal the person can open and their Taskana role; Operations Managers and the CEO change it with <strong><i class="ui-ic" data-ic="edit"></i></strong> — see <a href="#ch-access">Portal access</a>.</p>
+    <p>With a password sign-in (no Microsoft button), a row can also offer <strong>Reset password</strong>: it sets a temporary password for that person, who chooses their own at the next sign-in. Operations Managers and the CEO can do this for anyone; a Project Manager only for someone on their own team — their direct reports, or anyone on a team they lead. It never appears on your own row.</p>
     <figure>
       <img src="img/51-admin-people.png" alt="The Management tab's People section listing staff with role dropdowns, team, manager and active status.">
       <figcaption><span class="fno">Fig 11.6</span><span>People. Deactivating keeps the person's history intact; it only stops them signing in.</span></figcaption>

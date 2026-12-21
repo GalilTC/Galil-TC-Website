@@ -17591,6 +17591,8 @@ var PERM = {
   assignPeople:               ["-","-","T","P","Y","-","Y","-","-"],
   manageClientsProjects:      ["-","-","-","P","Y","-","Y","-","-"],
   manageEmployeesRoles:       ["-","-","-","-","Y","-","Y","-","-"],
+  /* a Project Manager may reset a password only for someone on their own team (their team lead's reports, or their direct reports) */
+  resetPasswords:              ["-","-","-","T","Y","-","Y","-","-"],
   dashboardOwn:               ["Y","Y","Y","Y","Y","Y","Y","-","Y"],
   dashboardCompany:           ["-","-","T","P","Y","Y","Y","-","Y"],
   libraryRead:                ["Y","Y","Y","Y","Y","Y","Y","-","-"],
@@ -17609,7 +17611,7 @@ var PERM_LABELS = {
   reportExpenses: "Report expenses", approveExpenses: "Approve expenses", viewBudgets: "View budgets",
   editBudgets: "Create / edit budgets", createWorkOrders: "Create work orders",
   assignPeople: "Assign people to projects",
-  manageClientsProjects: "Manage clients & projects", manageEmployeesRoles: "Manage employees & roles",
+  manageClientsProjects: "Manage clients & projects", manageEmployeesRoles: "Manage employees & roles", resetPasswords: "Reset a team member’s password",
   dashboardOwn: "Dashboard — own figures", dashboardCompany: "Dashboard — company figures",
   libraryRead: "Library — read", libraryWrite: "Library — write", excelExport: "Excel export",
   backupRestore: "Backup / restore", viewAuditLog: "View audit log",
@@ -19756,7 +19758,7 @@ function SignIn(p) {
 
       st.mode === "forgot"
         ? h("div", { className: "col", style: { gap: 12 } },
-            PASSWORD_MODE ? h("div", { className: "banner gr" }, "Ask the CEO or the COO for a temporary password. They set it in WorkDesk → Management → People → Reset password; you choose your own at the next sign-in.")
+            PASSWORD_MODE ? h("div", { className: "banner gr" }, "Ask your project manager, the CEO or the COO for a temporary password. They set it in WorkDesk → Management → People → Reset password; you choose your own at the next sign-in.")
               : h("div", { className: "banner gr" }, "A single-use reset link valid for 30 minutes will be sent to your company address."),
             h(Inp, { label: "Company email", value: st.email, onChange: function (e) { set(Object.assign({}, st, { email: e.target.value })); }, placeholder: "name" + DOMAIN }),
             h("div", { className: "row" },
@@ -23906,7 +23908,7 @@ function TeamManage(p) {
 /* Management → People, with each person's Employee Portal access (WorkDesk,
    Taskana and its role, the Handbook, the Knowledge Base) */
 function PeoplePanel(p) {
-  var db = p.db, user = p.user, isAdmin = p.isAdmin;
+  var db = p.db, user = p.user, isAdmin = p.isAdmin, canResetFor = p.canResetFor || [];
   var es = useState(null), editing = es[0], setEditing = es[1];
   var ds = useState(null), details = ds[0], setDetails = ds[1];
   function saveDetails(f) {
@@ -23952,7 +23954,7 @@ function PeoplePanel(p) {
           isAdmin && !u.pendingActivation && u.id !== user.id ? h(Btn, { sm: true, kind: "t", onClick: function () {
             p.mutate(function (d) { var t = byId(d.users, u.id); if (t) { t.isActive = !t.isActive; audit(d, user.id, (t.isActive ? "Activated " : "Deactivated ") + t.fullName, "users", u.id, null, null); } });
           } }, u.isActive ? "Deactivate" : "Reactivate") : null,
-          PASSWORD_MODE && isAdmin && !u.pendingActivation && u.id !== user.id ? h(Btn, { sm: true, kind: "t", "aria-label": "Reset password for " + u.fullName, onClick: function () {
+          PASSWORD_MODE && canResetFor.indexOf(u.id) >= 0 && !u.pendingActivation && u.id !== user.id ? h(Btn, { sm: true, kind: "t", "aria-label": "Reset password for " + u.fullName, onClick: function () {
             var pw = window.prompt("Temporary password for " + u.fullName + " (at least 12 characters, with an upper case letter, a lower case letter and a digit). They choose their own at the next sign-in.");
             if (pw == null) return;
             var e = PW_RULE(pw); if (e) { toast(e, "error"); return; }
@@ -24229,7 +24231,7 @@ function MgmtPanel(p) {
 
   if (section === "teams") return h(TeamsPanel, { db: db, user: user, mutate: p.mutate });
 
-  if (section === "people") return h(PeoplePanel, { db: db, user: user, mutate: p.mutate, isAdmin: isAdmin });
+  if (section === "people") return h(PeoplePanel, { db: db, user: user, mutate: p.mutate, isAdmin: isAdmin, canResetFor: visibleUserIds(db, user, "resetPasswords") });
 
   if (section === "activation") return h("div", { className: "col", style: { gap: 9 } },
     h("div", { className: "cap" }, "New accounts appear here. Confirm or change the requested role, assign the person to a team and to their initial projects, then activate."),

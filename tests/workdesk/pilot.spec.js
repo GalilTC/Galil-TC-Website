@@ -131,3 +131,30 @@ test("the CEO resets a forgotten password; the person chooses a new one at the n
   await choose(page, NEW_PW);
   await expect(page.locator("#tile-workdesk")).toBeVisible();
 });
+
+test("a Project Manager resets a password for someone on their own team, but not for the COO above them", async ({ page }) => {
+  await open(page);
+  await signIn(page, "danny.gelman@galiltc.co.il");
+  await choose(page, NEW_PW);
+  await page.click("#tile-workdesk");
+  await page.getByRole("tab", { name: /Management/ }).click();
+  /* Daniel Barak reports to Danny and shares his team: allowed */
+  page.once("dialog", d => d.accept("Temporary-Reset-2"));
+  await page.getByRole("button", { name: "Reset password for Daniel Barak" }).click();
+  await expect(page.getByText(/Temporary password set/)).toBeVisible();
+  const d = (await users(page)).find(x => x.id === "u-daniel");
+  expect(d.mustChangePassword).toBe(true);
+  /* Inon Kanner is Danny's own manager, not a team member: denied — no button on his row */
+  const inonRow = page.locator("tr", { has: page.getByText("Inon Kanner") });
+  await expect(inonRow.getByRole("button", { name: /Reset password/ })).toHaveCount(0);
+
+  /* the COO can reset anyone's password, including a Project Manager's */
+  await page.evaluate(() => GalilShell.go("#/"));
+  await page.getByRole("button", { name: /Sign out/ }).first().click();
+  await expect(page.locator("#si-email")).toBeVisible();
+  await signIn(page, "inon.kanner@galiltc.co.il");
+  await choose(page, NEW_PW);
+  await page.click("#tile-workdesk");
+  await page.getByRole("tab", { name: /Management/ }).click();
+  await expect(page.getByRole("button", { name: "Reset password for Danny Gelman" })).toBeVisible();
+});
