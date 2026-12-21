@@ -806,12 +806,12 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
   </section>
 
   <!-- ============ 10 ============ -->
-  <section class="ch" id="ch-budgets" data-part="WorkDesk" data-title="ניהול" data-caps="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageClientsProjects,manageEmployeesRoles">
+  <section class="ch" id="ch-budgets" data-part="WorkDesk" data-title="ניהול" data-caps="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageClientsProjects,manageEmployeesRoles,resetPasswords">
     <div class="ch-head"><span class="ch-num">10</span><h2>ניהול</h2></div>
     <p class="lede">הלשונית התפעולית השוטפת — תקציבים, הזמנות עבודה ורשומות האב של החברה — מאחורי לשונית <strong>ניהול</strong> אחת בסרגל העליון. תתי־הלשוניות שלה: <strong>אנשים · צוותים · לקוחות · פרויקטים · הזמנות עבודה · תקציבים · שיבוצים ומכסות · סוגי הוצאות · תור אימות</strong>, ובסוף <strong>ממתינים להפעלה</strong> לתפעול ולמנכ"ל. אילו מהן תראו תלוי בתפקיד שלכם. איך הרשומות האלה קשורות זו לזו — ראו <a href="#ch-model">איך WorkDesk בנוי</a>. כל מה שנשמר כאן — אנשים, לקוחות, פרויקטים והזמנות עבודה — מופיע גם ב-Taskana, לקריאה בלבד, ברגע שהוא נשמר.</p>
     <div class="films" data-films="workdesk-management-work-desktop"></div>
     <div class="locked-note"></div>
-    <div class="perm" data-perm="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageTeams,manageClientsProjects,manageEmployeesRoles"></div>
+    <div class="perm" data-perm="viewBudgets,editBudgets,createWorkOrders,assignPeople,manageTeams,manageClientsProjects,manageEmployeesRoles,resetPasswords"></div>
 
     <div class="note">
       <span class="tag">מי רואה מה</span>
@@ -929,6 +929,7 @@ document.documentElement.setAttribute("data-theme",v);}catch(e){}})();
     <h3>אנשים</h3>
     <div class="films" data-films="workdesk-management-people-desktop"></div>
     <p>כולם, עם דוא״ל, תפקיד, צוות, מנהל/ת וסטטוס. מנהלי תפעול והמנכ"ל משנים תפקידים מהרשימה כאן ויכולים <strong>להשבית</strong> או <strong>להפעיל מחדש</strong> חשבון — חוץ משלהם, שאותו משנה מנהל/ת אחר/ת. כל השאר רואים את אותה רשימה לקריאה בלבד. לחיצה על כתובת דוא״ל מעתיקה אותה — כך זה בכל כתובת דוא״ל ב-WorkDesk. העמודה <strong>בשימוש</strong> סופרת את הרשומות שכל אדם קשור אליהן. העמודה <strong>גישה לפורטל</strong> מראה אילו חלקים של הפורטל האדם יכול לפתוח ואת התפקיד שלו ב-Taskana; מנהלי תפעול והמנכ"ל משנים אותה עם <strong><i class="ui-ic" data-ic="edit"></i></strong> — ראו <a href="#ch-access">גישה לפורטל</a>.</p>
+    <p>בכניסה עם סיסמה (ללא כפתור מיקרוסופט), שורה יכולה להציע גם <strong>איפוס סיסמה</strong>: הגדרת סיסמה זמנית לאותו אדם, שבוחר סיסמה משלו בכניסה הבאה. מנהלי תפעול והמנכ"ל יכולים לעשות זאת לכל אחד; מנהל/ת פרויקט רק למי שבצוות שלו — הכפופים הישירים שלו, או מי שבצוות שהוא מוביל. האפשרות לעולם לא מופיעה בשורה של עצמכם.</p>
     <figure>
       <img src="img/he/51-admin-people.png" alt="חלק האנשים בלשונית הניהול: רשימת העובדים עם תפקיד, צוות, מנהל/ת, גישה לפורטל וסטטוס.">
       <figcaption><span class="fno">איור 11.6</span><span>אנשים. השבתה שומרת את ההיסטוריה של האדם; היא רק מונעת ממנו להיכנס לפורטל.</span></figcaption>
